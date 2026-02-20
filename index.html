@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow Dashboard</title>
+  </head>
+  <body class="bg-plum-900 text-slate-100 flex h-screen font-sans antialiased selection:bg-jade-500 selection:text-white">
+    
+    <aside class="w-64 bg-plum-800 border-r border-white/5 p-6 flex-col hidden md:flex">
+       <h1 class="text-2xl font-bold tracking-tight mb-8">
+         <span class="text-white">Focus</span><span class="text-jade-500">Flow</span>
+       </h1>
+       <nav class="flex-1">
+         <ul class="space-y-4 text-slate-400 font-medium text-sm">
+           <li class="hover:text-white transition-colors cursor-pointer text-jade-500 flex items-center gap-2">
+             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg>
+             Today's Focus
+           </li>
+           <li class="hover:text-white transition-colors cursor-pointer flex items-center gap-2">
+             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+             Brain Dump
+           </li>
+         </ul>
+       </nav>
+       <div class="mt-auto bg-black/20 p-4 rounded-xl">
+          <p class="text-xs text-slate-400">Mode: <span class="text-white font-semibold">ADHD / Solo</span></p>
+       </div>
+    </aside>
+
+    <main class="flex-1 p-8 overflow-y-auto bg-gradient-to-br from-plum-900 to-black">
+       
+       <header class="mb-10">
+         <h2 class="text-3xl font-semibold tracking-tight text-white">Welcome back.</h2>
+         <p class="text-slate-400 mt-2">Let's clear the noise and get to work.</p>
+       </header>
+
+       <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-12 gap-6 auto-rows-[192px]">
+
+  <div class="col-span-1 md:col-span-4 lg:col-span-12 row-span-1 bg-white/5 backdrop-blur-md border border-white/10 shadow-xl rounded-3xl p-6 flex flex-col justify-center">
+    <h3 class="text-slate-400 text-sm font-medium mb-3">Brain Dump</h3>
+    <div class="flex gap-4">
+  <input id="taskInput" type="text" placeholder="Type a task, e.g., 'Finish report tomorrow at 3pm'" class="flex-1 bg-black/20 border border-white/5 rounded-xl px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-jade-500 transition-all">
+  <button id="parseBtn" class="bg-jade-500 hover:bg-jade-400 text-plum-900 font-bold px-6 py-3 rounded-xl transition-colors cursor-pointer">
+    Parse
+  </button>
+</div>
+  </div>
+
+ <div class="col-span-1 md:col-span-4 lg:col-span-8 row-span-2 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md border border-white/10 shadow-xl rounded-3xl p-8 flex flex-col">
+  <div class="flex justify-between items-start mb-auto">
+    <span id="focusPriority" class="px-3 py-1 bg-persimmon-600/20 text-persimmon-600 text-xs font-bold rounded-full border border-persimmon-600/30">Top Priority</span>
+    <button class="text-slate-500 hover:text-white transition-colors cursor-pointer">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    </button>
+  </div>
+  <div>
+    <h3 id="focusTask" class="text-4xl font-semibold tracking-tight text-white mb-2">Refactor Payment Gateway</h3>
+    <p id="focusDate" class="text-slate-400">Context-switching cost is high. Stay focused.</p>
+  </div>
+</div>
+
+  <div class="col-span-1 md:col-span-4 lg:col-span-4 row-span-2 bg-white/5 backdrop-blur-md border border-white/10 shadow-xl rounded-3xl p-6 flex flex-col">
+    <h3 class="text-slate-400 text-sm font-medium mb-4">Live Telemetry</h3>
+    <div class="flex-1 flex items-center justify-center border-2 border-dashed border-white/10 rounded-xl text-slate-500">
+      WakaTime API Chart Here
+    </div>
+  </div>
+
+</div>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  /* Creating our custom colors for the DevDash UI */
+  --color-plum-900: #2D1B2E; 
+  --color-plum-800: #3E2740;
+  --color-jade-500: #10B981;
+  --color-persimmon-600: #E15B45;
+}
