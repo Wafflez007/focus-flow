@@ -1,9 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  /* Creating our custom colors for the DevDash UI */
-  --color-plum-900: #2D1B2E; 
+  --font-sans: 'Inter', sans-serif;
+  
   --color-plum-800: #3E2740;
+  --color-plum-900: #2D1B2E;
+  
+  --color-jade-400: #34D399;
   --color-jade-500: #10B981;
+  --color-jade-600: #059669;
+  
+  --color-persimmon-400: #FB923C;
+  --color-persimmon-500: #F97316;
   --color-persimmon-600: #E15B45;
 }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* Animations */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.task-enter { animation: slideIn 0.3s ease-out forwards; }
+
+@keyframes toastFadeInOut {
+  0% { opacity: 0; transform: translate(-50%, 20px); }
+  10% { opacity: 1; transform: translate(-50%, 0); }
+  90% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -20px); }
+}
+.toast-anim { animation: toastFadeInOut 4s forwards; }
